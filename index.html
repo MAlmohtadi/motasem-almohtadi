@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motasem Almohtadi — Senior Software Engineer & Team Lead</title>
+  <style>
+    :root {
+      --navy: #0f2544;
+      --blue: #1a4a8a;
+      --accent: #2e7de9;
+      --light-accent: #5b9cf6;
+      --teal: #0ea5a0;
+      --bg: #f7f9fc;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(15, 37, 68, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo { color: #fff; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.5px; }
+    .nav-logo span { color: var(--light-accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3560 60%, #1e4d8c 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: -50%; left: -20%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(46,125,233,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    #hero::after {
+      content: '';
+      position: absolute; bottom: -30%; right: -10%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(14,165,160,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-inner {
+      max-width: 900px; width: 100%;
+      display: flex; gap: 4rem; align-items: center;
+      position: relative; z-index: 1;
+    }
+    .hero-avatar {
+      width: 180px; height: 180px; flex-shrink: 0;
+      border-radius: 50%;
+      border: 4px solid var(--light-accent);
+      background: linear-gradient(135deg, #2e7de9, #0ea5a0);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; color: #fff;
+      box-shadow: 0 0 40px rgba(46,125,233,0.3);
+    }
+    .hero-text h1 { font-size: 3rem; color: #fff; font-weight: 700; line-height: 1.1; }
+    .hero-text h1 span { color: var(--light-accent); }
+    .hero-title {
+      font-size: 1.15rem; color: var(--light-accent);
+      font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+      margin: 0.5rem 0 1rem;
+    }
+    .hero-tagline { color: #94a3b8; font-size: 1.05rem; max-width: 520px; margin-bottom: 1.5rem; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #cbd5e1; border-radius: 20px;
+      padding: 0.3rem 0.9rem; font-size: 0.8rem;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.7rem 1.8rem; border-radius: 8px;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border: none; }
+    .btn-primary:hover { background: #1a6be0; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-outline:hover { border-color: var(--light-accent); color: var(--light-accent); }
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+    }
+    .stat-num { font-size: 1.8rem; font-weight: 700; color: var(--light-accent); }
+    .stat-lbl { font-size: 0.8rem; color: #94a3b8; }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .section-title {
+      font-size: 1.8rem; font-weight: 700; color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .section-sub { color: var(--muted); margin-bottom: 3rem; font-size: 1rem; }
+    .section-title-line {
+      width: 50px; height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+      border-radius: 2px; margin-bottom: 0.5rem;
+    }
+
+    /* ABOUT */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+    .about-text p strong { color: var(--text); }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .info-list li { display: flex; align-items: center; gap: 0.7rem; color: var(--muted); font-size: 0.95rem; }
+    .info-list li .icon { color: var(--accent); font-size: 1.1rem; width: 20px; text-align: center; }
+    .info-list a { color: var(--accent); text-decoration: none; }
+    .info-list a:hover { text-decoration: underline; }
+
+    /* EXPERIENCE */
+    #experience { background: var(--bg); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 8px; top: 0; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .timeline-item { position: relative; margin-bottom: 2.5rem; }
+    .timeline-dot {
+      position: absolute; left: -2rem; top: 6px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--accent); border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .timeline-dot.current { background: var(--teal); box-shadow: 0 0 0 2px var(--teal); }
+    .exp-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: box-shadow 0.2s;
+    }
+    .exp-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; }
+    .exp-company { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+    .exp-role { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin: 0.1rem 0; }
+    .exp-date {
+      background: #eff6ff; color: var(--blue);
+      font-size: 0.8rem; font-weight: 600;
+      padding: 0.25rem 0.7rem; border-radius: 20px;
+      white-space: nowrap;
+    }
+    .exp-date.current { background: #ecfdf5; color: #065f46; }
+    .exp-bullets { margin-top: 0.8rem; padding-left: 1.2rem; }
+    .exp-bullets li { color: var(--muted); font-size: 0.93rem; margin-bottom: 0.4rem; line-height: 1.5; }
+    .exp-achievement {
+      margin-top: 0.8rem;
+      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+      border-left: 3px solid var(--accent);
+      padding: 0.6rem 0.9rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem; color: var(--text);
+    }
+    .exp-achievement strong { color: var(--accent); }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+    .tag {
+      background: #f1f5f9; color: #475569;
+      font-size: 0.75rem; padding: 0.2rem 0.6rem;
+      border-radius: 4px; font-family: monospace;
+    }
+
+    /* SKILLS */
+    #skills { background: var(--white); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .skill-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+    }
+    .skill-card-title {
+      font-weight: 700; color: var(--navy);
+      margin-bottom: 1rem; font-size: 0.95rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .skill-card-title .icon { color: var(--accent); }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-chip {
+      background: var(--white); border: 1px solid var(--border);
+      color: var(--text); font-size: 0.82rem;
+      padding: 0.3rem 0.7rem; border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .skill-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* PROJECTS */
+    #projects { background: var(--bg); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .project-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: #fff; margin-bottom: 1rem;
+    }
+    .project-name { font-weight: 700; color: var(--navy); font-size: 1rem; margin-bottom: 0.3rem; }
+    .project-sector { font-size: 0.78rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; }
+    .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+    /* CONTACT */
+    #contact {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3560 100%);
+      color: #fff; text-align: center;
+    }
+    #contact .section-title { color: #fff; }
+    #contact .section-sub { color: #94a3b8; }
+    .contact-cards { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 3rem; }
+    .contact-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 1.5rem 2rem;
+      min-width: 200px; text-align: center;
+      transition: background 0.2s;
+    }
+    .contact-card:hover { background: rgba(255,255,255,0.12); }
+    .contact-card .icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .contact-card .label { font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+    .contact-card .value { color: #fff; font-size: 0.95rem; margin-top: 0.2rem; word-break: break-all; }
+    .contact-card a { color: var(--light-accent); text-decoration: none; }
+    .contact-card a:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    footer {
+      background: #060f1e; color: #475569;
+      text-align: center; padding: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-inner { flex-direction: column; gap: 2rem; text-align: center; }
+      .hero-text h1 { font-size: 2.2rem; }
+      .hero-cta { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Motasem <span>Almohtadi</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-avatar">M</div>
+    <div class="hero-text">
+      <h1>Motasem <span>Almohtadi</span></h1>
+      <div class="hero-title">Senior Software Engineer &amp; Team Lead</div>
+      <p class="hero-tagline">
+        10+ years building scalable systems across healthcare, banking, e-commerce &amp; government.
+        Currently leading engineering at Xocialive — shipping products that reach millions.
+      </p>
+      <div class="hero-badges">
+        <span class="badge">☕ Java / Spring Boot</span>
+        <span class="badge">⚛️ React / React Native</span>
+        <span class="badge">☁️ AWS · Docker · K8s</span>
+        <span class="badge">🏥 Healthcare Apps</span>
+        <span class="badge">🏦 Fintech / Banking</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-lbl">Years Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">6+</div>
+          <div class="stat-lbl">Companies</div>
+        </div>
+        <div>
+          <div class="stat-num">9+</div>
+          <div class="stat-lbl">Major Projects</div>
+        </div>
+        <div>
+          <div class="stat-num">3×</div>
+          <div class="stat-lbl">Employee of Month</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-title-line"></div>
+    <h2 class="section-title">About Me</h2>
+    <p class="section-sub">Engineer. Leader. Builder.</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a <strong>Senior Software Engineer and Team Lead</strong> with over a decade of experience designing
+          and delivering production-grade software across Jordan, Saudi Arabia, and the UAE.
+          I specialize in <strong>Java/Spring Boot backend systems</strong> and <strong>React/React Native frontends</strong>,
+          with deep expertise in <strong>microservices, cloud infrastructure, and API design</strong>.
+        </p>
+        <p>
+          At <strong>Xocialive</strong>, I lead a team building multiple consumer apps — including a
+          <strong>healthcare platform</strong> — developing shared services and architecture patterns
+          that accelerate delivery across the entire engineering org. I coach junior engineers
+          and drive technical excellence from code review to production.
+        </p>
+        <p>
+          Previously at <strong>Deloitte</strong>, I delivered mission-critical fintech solutions for major
+          Middle Eastern banks (Riyad Bank, Emkan Finance), earning outstanding client commendations.
+          My background spans full-stack engineering, automation testing, and vendor work
+          with <strong>Expedia Group</strong>.
+        </p>
+      </div>
+      <ul class="info-list">
+        <li><span class="icon">📍</span> Amman, Jordan</li>
+        <li><span class="icon">📧</span> <a href="mailto:moalmohtadi@gmail.com">moalmohtadi@gmail.com</a></li>
+        <li><span class="icon">📞</span> +962 786 655 270</li>
+        <li><span class="icon">🔗</span> <a href="https://www.linkedin.com/in/malmohtadi/" target="_blank">linkedin.com/in/malmohtadi</a></li>
+        <li><span class="icon">🎓</span> B.Sc. Computer Science — Al-Balqa Applied University (GPA 3.22)</li>
+        <li><span class="icon">🌐</span> English (Fluent) · Arabic (Native)</li>
+        <li><span class="icon">🏢</span> Currently @ Xocialive — Team Lead</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-title-line"></div>
+    <h2 class="section-title">Work Experience</h2>
+    <p class="section-sub">10+ years across startups, consultancies, and enterprise</p>
+
+    <div class="timeline">
+
+      <!-- Xocialive -->
+      <div class="timeline-item">
+        <div class="timeline-dot current"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">Xocialive</div>
+              <div class="exp-role">Senior Software Developer &amp; Team Lead</div>
+            </div>
+            <span class="exp-date current">Jul 2024 — Present</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Leading a cross-functional engineering team, setting technical direction and delivery standards.</li>
+            <li>Architecting and shipping multiple consumer apps including a <strong>healthcare platform</strong>.</li>
+            <li>Built reusable service templates and shared libraries adopted across all product teams.</li>
+            <li>Mentoring junior engineers and fresh graduates through structured code review and 1-on-1 coaching.</li>
+            <li>Diagnosing and resolving complex performance bottlenecks from database to API layer.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">React Native</span>
+            <span class="tag">Microservices</span><span class="tag">Healthcare</span><span class="tag">Team Leadership</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nextwo -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">Nextwo Co.</div>
+              <div class="exp-role">Senior Full Stack Developer</div>
+            </div>
+            <span class="exp-date">Jul 2022 — Jul 2024</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Designed and implemented RESTful microservices using Spring and Spring Boot.</li>
+            <li>Led application architecture discussions and drove performance optimisation initiatives.</li>
+            <li>Conducted systematic code reviews and enforced code quality via CI/CD pipeline tooling.</li>
+            <li>Mentored junior developers and onboarded new team members.</li>
+          </ul>
+          <div class="exp-achievement">
+            <strong>🏆 Achievement:</strong> Optimised critical customer journeys — reduced end-to-end process time from <strong>1 hour to 10 minutes</strong> (6× improvement).
+          </div>
+          <div class="exp-tags">
+            <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">REST APIs</span>
+            <span class="tag">Performance</span><span class="tag">CI/CD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deloitte -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">Deloitte</div>
+              <div class="exp-role">Senior Software Engineer | Consultant</div>
+            </div>
+            <span class="exp-date">Sep 2020 — Jul 2022</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Managed a small team; gathered requirements directly from enterprise banking clients.</li>
+            <li>Participated in full system architecture, design reviews, and delivery estimation.</li>
+            <li>Deployed containerised microservices using Docker and Kubernetes across production environments.</li>
+            <li>Built and delivered projects end-to-end — from requirements to production rollout.</li>
+          </ul>
+          <div class="exp-achievement">
+            <strong>🏆 Achievement:</strong> Delivered two major regional fintech projects — <strong>Emkan Finance</strong> (loan platform) and <strong>Riyad Saudi Bank</strong> — earning outstanding client commendations.
+          </div>
+          <div class="exp-tags">
+            <span class="tag">Spring Boot</span><span class="tag">Docker</span><span class="tag">Kubernetes</span>
+            <span class="tag">Fintech</span><span class="tag">Banking</span><span class="tag">Consulting</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aspire Jo - Senior -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">Aspire Jo</div>
+              <div class="exp-role">Senior Software Engineer</div>
+            </div>
+            <span class="exp-date">Aug 2019 — Sep 2020</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Contracted to <strong>Expedia Group</strong> as a vendor engineer — delivered product features at scale.</li>
+            <li>Deployed features to AWS using Expedia's internal tooling and pipelines.</li>
+            <li>Wrote unit tests, conducted code reviews, and supported onboarding of new engineers.</li>
+          </ul>
+          <div class="exp-achievement">
+            <strong>🏆 Achievement:</strong> Recognised as the <strong>fastest and most-demanded</strong> team member for feature delivery.
+          </div>
+          <div class="exp-tags">
+            <span class="tag">Spring Boot</span><span class="tag">AWS</span><span class="tag">Expedia</span><span class="tag">Unit Testing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aspire Jo - SWE -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">Aspire Jo</div>
+              <div class="exp-role">Software Engineer</div>
+            </div>
+            <span class="exp-date">Nov 2017 — Aug 2019</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Migrated Weight Watchers platform from .NET monolith to <strong>Node.js microservices</strong> (10-month project).</li>
+            <li>Built full <strong>Car Rental Application</strong> using React Native, React, Redux, Firebase, Spring Boot, MongoDB.</li>
+            <li>Automated airport admin tasks for <strong>SITA</strong> using Java and PowerShell.</li>
+            <li>Delivered Java training courses and mentored fresh graduates.</li>
+          </ul>
+          <div class="exp-achievement">
+            <strong>🏆 Achievement:</strong> <strong>Employee of the Month</strong> — Outstanding Performance, Service &amp; Dedication.
+          </div>
+          <div class="exp-tags">
+            <span class="tag">React Native</span><span class="tag">Node.js</span><span class="tag">Redux</span>
+            <span class="tag">MongoDB</span><span class="tag">Firebase</span><span class="tag">Microservices</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aspire Jo - QA -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">Aspire Jo</div>
+              <div class="exp-role">Automation Engineer</div>
+            </div>
+            <span class="exp-date">Aug 2015 — Nov 2017</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Designed test strategies, executed manual and automated test suites.</li>
+            <li>Built automation frameworks using Selenium WebDriver and JBehave.</li>
+            <li>Conducted API testing with Postman; verified data integrity across databases.</li>
+          </ul>
+          <div class="exp-achievement">
+            <strong>🏆 Achievement:</strong> <strong>Employee of the Month — twice</strong> for Outstanding Performance, Service &amp; Dedication.
+          </div>
+          <div class="exp-tags">
+            <span class="tag">Selenium</span><span class="tag">JBehave</span><span class="tag">Postman</span><span class="tag">Java</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-title-line"></div>
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-sub">Full-stack, cloud-native, and everything in between</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">☕</span> Backend</div>
+        <div class="skill-chips">
+          <span class="skill-chip">Java</span>
+          <span class="skill-chip">Spring</span>
+          <span class="skill-chip">Spring Boot</span>
+          <span class="skill-chip">Node.js</span>
+          <span class="skill-chip">RESTful APIs</span>
+          <span class="skill-chip">Microservices</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">⚛️</span> Frontend &amp; Mobile</div>
+        <div class="skill-chips">
+          <span class="skill-chip">React</span>
+          <span class="skill-chip">React Native</span>
+          <span class="skill-chip">JavaScript</span>
+          <span class="skill-chip">Redux</span>
+          <span class="skill-chip">TypeScript</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">🗄️</span> Databases</div>
+        <div class="skill-chips">
+          <span class="skill-chip">SQL</span>
+          <span class="skill-chip">Oracle</span>
+          <span class="skill-chip">MongoDB</span>
+          <span class="skill-chip">Firebase</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">☁️</span> Cloud &amp; DevOps</div>
+        <div class="skill-chips">
+          <span class="skill-chip">AWS</span>
+          <span class="skill-chip">Docker</span>
+          <span class="skill-chip">Kubernetes</span>
+          <span class="skill-chip">CI/CD</span>
+          <span class="skill-chip">Pipelines</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">🧪</span> Testing</div>
+        <div class="skill-chips">
+          <span class="skill-chip">Automation Testing</span>
+          <span class="skill-chip">Selenium</span>
+          <span class="skill-chip">JBehave</span>
+          <span class="skill-chip">Postman</span>
+          <span class="skill-chip">Unit Testing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">🤝</span> Leadership</div>
+        <div class="skill-chips">
+          <span class="skill-chip">Team Leadership</span>
+          <span class="skill-chip">Mentoring</span>
+          <span class="skill-chip">Code Review</span>
+          <span class="skill-chip">Architecture</span>
+          <span class="skill-chip">Agile / Scrum</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-title-line"></div>
+    <h2 class="section-title">Notable Projects</h2>
+    <p class="section-sub">Products shipped across healthcare, fintech, travel, and more</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-icon">🏥</div>
+        <div class="project-name">Healthcare Platform</div>
+        <div class="project-sector">Healthcare · Xocialive</div>
+        <div class="project-desc">Consumer healthcare app — part of Xocialive's multi-product suite. Led architecture and team delivery end-to-end.</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🏦</div>
+        <div class="project-name">Riyad Saudi Bank</div>
+        <div class="project-sector">Banking · Deloitte</div>
+        <div class="project-desc">Enterprise banking solution for one of Saudi Arabia's largest banks. Delivered with outstanding client feedback.</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">💳</div>
+        <div class="project-name">Emkan Finance</div>
+        <div class="project-sector">Fintech · Deloitte</div>
+        <div class="project-desc">Loan management platform for a major Saudi fintech. Full delivery from architecture to production deployment.</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">✈️</div>
+        <div class="project-name">Expedia Group Features</div>
+        <div class="project-sector">Travel · Aspire Jo</div>
+        <div class="project-desc">Vendor-contracted feature development for Expedia Group, deployed via AWS using internal tooling and CI/CD pipelines.</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">⚖️</div>
+        <div class="project-name">Fasah Trade</div>
+        <div class="project-sector">Government / Trade</div>
+        <div class="project-desc">Trade facilitation platform supporting government customs and logistics operations.</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🚗</div>
+        <div class="project-name">Car Rental App</div>
+        <div class="project-sector">Mobility · Aspire Jo</div>
+        <div class="project-desc">Full-stack mobile application built in 6 months using React Native, Redux, Firebase, Spring Boot, and MongoDB.</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">⚖️</div>
+        <div class="project-name">Alshboul &amp; Jaber Gbour Law</div>
+        <div class="project-sector">Legal / Professional Services</div>
+        <div class="project-desc">Custom digital solutions for legal firms — case management and client-facing applications.</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🏨</div>
+        <div class="project-name">Hotel Brand Platform</div>
+        <div class="project-sector">Hospitality</div>
+        <div class="project-desc">Hospitality management system for a regional hotel brand. Full-stack delivery and ongoing support.</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🏋️</div>
+        <div class="project-name">Weight Watchers</div>
+        <div class="project-sector">Health &amp; Wellness · SITA/Aspire</div>
+        <div class="project-desc">10-month migration project — moved a major .NET monolith to modern Node.js microservices architecture.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-title-line" style="margin: 0 auto 0.5rem;"></div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="section-sub">Open to senior engineering &amp; leadership opportunities</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="icon">📧</div>
+        <div class="label">Email</div>
+        <div class="value"><a href="mailto:moalmohtadi@gmail.com">moalmohtadi@gmail.com</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <div class="label">Phone / WhatsApp</div>
+        <div class="value">+962 786 655 270</div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🔗</div>
+        <div class="label">LinkedIn</div>
+        <div class="value"><a href="https://www.linkedin.com/in/malmohtadi/" target="_blank">linkedin.com/in/malmohtadi</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📍</div>
+        <div class="label">Location</div>
+        <div class="value">Amman, Jordan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Motasem Almohtadi · Built with care · Amman, Jordan</p>
+</footer>
+
+</body>
+</html>
